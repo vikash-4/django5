@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Cards</title>
+  <link rel="stylesheet" href="{% static 'styles/style.css' %}">
+</head>
+<body>
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Learn Tech Skills & Transform Your Career</h1>
+      <p>Master web development, data science, AI and more with our industry-ready courses. Join thousands of learners building their future today.</p>
+      <button>Get Started</button>
+    </div>
+    <div class="hero-image">
+      <img src="{% static 'images/coding.jpg' %}" alt="Hero Image">
+    </div>
+  </section>
+  <div class="cards-container">
+    <!-- Card 1 -->
+    {% for course in courses %}
+    <div class="card">
+      {% if course.offer %}
+      <div class="offer-badge">50% OFF</div>
+      {%  endif %}
+      <img src={{course.image.url}} alt="Course 1">
+      <div class="card-content">
+        <div class="course-title">{{course.name}}</div>
+        <div class="course-price">₹{{course.price}} <span class="original-price">₹1999</span></div>
+        <div class="course-description">{{course.desc}}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</body>
+</html>
